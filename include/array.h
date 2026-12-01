@@ -1,0 +1,47 @@
+#ifndef H_ARRAY
+#define H_ARRAY
+
+#include <stddef.h>
+#include <stdint.h>
+
+struct array {
+    void *data;
+    uint32_t count;
+    size_t cap;
+    size_t elemsz;
+};
+
+/*
+ *  Initializes a stack-allocated array with given element size and capacity.
+ *  Returns 0 on success, 1 otherwise.
+ */
+int array_init(struct array *a, size_t elemsz, size_t capacity);
+
+/*
+ *  Creates a new array on the heap with given element size and capacity.
+ *  Returns NULL on failures.
+ */
+struct array *array_create(size_t elemsz, size_t capacity);
+
+/*
+ *  Releases the heap-allocated array. Use array_free for stack-allocated arrays.
+ */
+void array_destroy(struct array *a);
+
+/*
+ *  Releases the stack-allocated array. Use array_destroy for heap-allocated arrays.
+ */
+void array_free(struct array *a);
+
+/*
+ *  Appends an item to the back of the array.
+ *  Returns 0 on success, 1 otherwise.
+ */
+int array_append(struct array *a, void *item);
+
+/*
+ *  Returns pointer to the element at index 'i'. Null on failures.
+ */
+void *array_at(struct array *a, size_t i);
+
+#endif // H_ARRAY
