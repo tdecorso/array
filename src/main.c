@@ -21,6 +21,12 @@ int main(void) {
         array_free(&numbers);
         return 1;
     }
+
+    if (array_insert(&numbers, &c, 1)) {
+        printf("Error: could not insert number.\n");
+        array_free(&numbers);
+        return 1;
+    }
     printf("Array data: [");
     for (size_t i = 0; i < numbers.count - 1; i++) {
         int *n = array_at(&numbers, i);

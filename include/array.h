@@ -46,6 +46,11 @@ int array_push(struct array *a, void *item);
 int array_pop(struct array *a, void *item);
 
 /*
+ *  Inserts 'item' at given location 'i'. Returns 0 on success, 1 otherwise.
+ */
+int array_insert(struct array *a, void *item, size_t i);
+
+/*
  *  Returns pointer to the element at index 'i'. Null on failures.
  */
 void *array_at(struct array *a, size_t i);

@@ -83,3 +83,15 @@ int array_pop(struct array *a, void *item) {
     a->count--;
     return 0;
 }
+
+int array_insert(struct array *a, void *item, size_t i) {
+    if (!a || !item || i > a->count) return 1;
+    if (a->count == a->cap) {
+        if (resize(a, a->cap * 2)) return 1;
+    }
+    u8 *base = a->data;
+    if (!memmove(base + (i + 1) * a->elemsz, base + i * a->elemsz, (a->count - i) * a->elemsz)) return 1;
+    if (!memcpy(base + i * a->elemsz, item, a->elemsz)) return 1;
+    a->count++;
+    return 0;
+}
