@@ -8,10 +8,16 @@ int main(void) {
         return 1;
     }
     int a = 1, b = 2, c = 3;
-    if (array_append(&numbers, &a) ||
-        array_append(&numbers, &b) ||
-        array_append(&numbers, &c)) {
+    if (array_push(&numbers, &a) ||
+        array_push(&numbers, &b) ||
+        array_push(&numbers, &c)) {
         printf("Error: could not append numbers.\n");
+        array_free(&numbers);
+        return 1;
+    }
+
+    if (array_pop(&numbers, NULL)) {
+        printf("Error: could not pop number.\n");
         array_free(&numbers);
         return 1;
     }

@@ -56,7 +56,7 @@ static int resize(struct array *a, size_t s) {
     return 0;
 }
 
-int array_append(struct array *a, void *item) {
+int array_push(struct array *a, void *item) {
     if (!a || !item) return 1;
     if (a->count == a->cap) {
         if (resize(a, a->cap * 2)) return 1;
@@ -71,4 +71,15 @@ void *array_at(struct array *a, size_t i) {
     if (!a || i >= a->count) return NULL;
     u8 *base = a->data;
     return base + i * a->elemsz;
+}
+
+int array_pop(struct array *a, void *item) {
+    if (!a) return 1;
+    if (item) {
+        void *last = array_at(a, a->count - 1);
+        if (!last) return 1;
+        if (!memcpy(item, last, a->elemsz)) return 1;
+    }
+    a->count--;
+    return 0;
 }

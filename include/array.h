@@ -34,10 +34,16 @@ void array_destroy(struct array *a);
 void array_free(struct array *a);
 
 /*
- *  Appends an item to the back of the array.
+ *  Push an item to the back of the array.
  *  Returns 0 on success, 1 otherwise.
  */
-int array_append(struct array *a, void *item);
+int array_push(struct array *a, void *item);
+
+/*
+ *  Pops the last item of the array and copies it into 'item', if the pointer is not NULL.
+ *  Returns 0 on success, 1 otherwise.
+ */
+int array_pop(struct array *a, void *item);
 
 /*
  *  Returns pointer to the element at index 'i'. Null on failures.
